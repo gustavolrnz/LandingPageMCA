@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060B14">
+<title>Método MCA — Estratégia Digital para Negócios Locais</title>
+<meta name="description" content="O sistema que transforma clínicas, restaurantes, salões e prestadores de serviço em máquinas previsíveis de aquisição de clientes.">
+<meta property="og:title" content="Método MCA — Estratégia Digital para Negócios Locais">
+<meta property="og:description" content="Mercado. Conversão. Autoridade. O sistema para negócios locais atraírem clientes de forma previsível.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23060B14'/%3E%3Crect x='6' y='6' width='88' height='88' fill='none' stroke='%233B8FE0' stroke-width='4'/%3E%3Ctext x='50' y='66' font-family='Arial,sans-serif' font-weight='900' font-size='40' fill='%23FFFFFF' text-anchor='middle'%3EMCA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          base: '#060B14',
+          panel: '#0B1626',
+          'panel-alt': '#0F2036',
+          brand: { primary: '#1E5FA8', strong: '#0B3C74', glow: '#3B8FE0' },
+          ink: { DEFAULT: '#FFFFFF', soft: '#C9D6E4', muted: '#7C8CA0' },
+          line: 'rgba(255,255,255,0.08)'
+        },
+        fontFamily: {
+          display: ['Anton', 'Impact', 'sans-serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif']
+        },
+        letterSpacing: { label: '0.15em' },
+        boxShadow: {
+          glow: '0 0 0 1px rgba(59,143,224,.35), 0 18px 60px -20px rgba(59,143,224,.45)'
+        },
+        maxWidth: { content: '1200px' },
+        keyframes: {
+          pulseDot: { '0%,100%': { opacity: 1, transform: 'scale(1)' }, '50%': { opacity: .4, transform: 'scale(.85)' } },
+          floatSlow: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } }
+        },
+        animation: {
+          pulseDot: 'pulseDot 1.8s ease-in-out infinite',
+          floatSlow: 'floatSlow 5s ease-in-out infinite'
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  :root{
+    --bg-base:#060B14; --bg-panel:#0B1626; --bg-panel-alt:#0F2036;
+    --blue-primary:#1E5FA8; --blue-strong:#0B3C74; --blue-glow:#3B8FE0;
+    --white:#FFFFFF; --white-soft:#C9D6E4; --white-muted:#7C8CA0;
+    --border:rgba(255,255,255,0.08);
+  }
+  html{ scroll-behavior:smooth; scroll-padding-top:88px; }
+  html,body{ background:var(--bg-base); color:var(--white-soft); font-family:'Inter',system-ui,sans-serif; }
+  ::selection{ background:var(--blue-primary); color:var(--white); }
+
+  .font-display{ font-family:'Anton', Impact, sans-serif; font-weight:400; }
+
+  .h1-hero{ font-size:clamp(3.25rem,9vw,6rem); line-height:.95; letter-spacing:-0.02em; }
+  .h2-section{ font-size:clamp(2rem,4.5vw,2.5rem); line-height:1.05; letter-spacing:-0.01em; }
+
+  .container-mca{ max-width:1200px; margin-inline:auto; padding-inline:1.5rem; }
+  @media(min-width:768px){ .container-mca{ padding-inline:2.5rem; } }
+
+  .section{ padding-block:5rem; }
+  @media(min-width:768px){ .section{ padding-block:7rem; } }
+
+  .eyebrow{ display:inline-flex; align-items:center; gap:.6rem; font-size:11px; text-transform:uppercase; letter-spacing:.15em; color:var(--blue-glow); font-weight:600; }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--blue-glow); display:inline-block; }
+
+  .lead{ font-size:clamp(1rem,1.6vw,1.125rem); color:var(--white-soft); line-height:1.6; }
+
+  .card{ background:var(--bg-panel); border:1px solid var(--border); border-radius:1rem; transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+  .card:hover{ border-color:var(--blue-primary); box-shadow:0 0 0 1px rgba(30,95,168,.4), 0 20px 50px -25px rgba(59,143,224,.5); transform:translateY(-3px); }
+
+  .tag{ font-size:10px; text-transform:uppercase; letter-spacing:.12em; font-weight:700; color:var(--blue-glow); background:rgba(59,143,224,.1); border:1px solid rgba(59,143,224,.3); padding:.3rem .65rem; border-radius:999px; }
+
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.9rem 1.6rem; border-radius:.6rem; transition:all .25s ease; white-space:nowrap; }
+  .btn-primary{ background:var(--white); color:var(--bg-base); }
+  .btn-primary:hover{ background:linear-gradient(90deg,var(--blue-strong),var(--blue-primary)); color:var(--white); box-shadow:0 10px 40px -12px rgba(59,143,224,.6); }
+  .btn-ghost{ border:1px solid rgba(255,255,255,.3); color:var(--white); }
+  .btn-ghost:hover{ border-color:var(--blue-glow); color:var(--blue-glow); background:rgba(59,143,224,.08); }
+  .btn-ghost .icon-arrow{ transition:transform .25s ease; }
+  .btn-ghost:hover .icon-arrow{ transform:translate(2px,-2px); }
+
+  .divider{ height:1px; width:100%; background:linear-gradient(90deg,transparent,var(--blue-primary),transparent); opacity:.5; }
+
+  .badge-live{ display:inline-flex; align-items:center; gap:.55rem; border:1px solid var(--border); background:rgba(255,255,255,.03); padding:.5rem 1rem; border-radius:999px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--white-soft); }
+  .dot-pulse{ width:7px; height:7px; border-radius:999px; background:var(--blue-glow); box-shadow:0 0 0 3px rgba(59,143,224,.25); animation:pulseDot 1.8s ease-in-out infinite; }
+
+  .glow-blob{ position:absolute; border-radius:999px; filter:blur(70px); pointer-events:none; }
+
+  .grid-overlay{ position:absolute; inset:0; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:44px 44px; -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%); mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%); pointer-events:none; }
+
+  .step-num{ color:transparent; -webkit-text-stroke:1.5px var(--blue-primary); font-family:'Anton',sans-serif; }
+  .step-num.step-num-active{ color:var(--blue-glow); -webkit-text-stroke:0; }
+
+  .funnel-bar{ height:34px; border-radius:999px; background:linear-gradient(90deg,var(--blue-strong),var(--blue-glow)); display:flex; align-items:center; justify-content:space-between; padding-inline:.85rem; transition:width .9s cubic-bezier(.22,1,.36,1); }
+
+  .reveal{ opacity:1; transform:none; }
+  html.js .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; transition-delay:var(--d,0ms); }
+  html.js .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  :where(a,button,[tabindex]):focus-visible{ outline:2px solid var(--blue-glow); outline-offset:3px; border-radius:2px; }
+
+  body.no-scroll{ overflow:hidden; }
+
+  #topbar{ transition:background-color .3s ease, backdrop-filter .3s ease, border-color .3s ease; border-bottom:1px solid transparent; }
+  #topbar.is-scrolled{ background:rgba(6,11,20,.75); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--border); }
+
+  .corner-tick{ position:absolute; width:16px; height:16px; border-color:var(--blue-primary); pointer-events:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    html.js .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body class="bg-base text-ink-soft antialiased">
+
+<header id="topbar" class="fixed top-0 inset-x-0 z-50">
+  <div class="container-mca">
+    <div class="flex items-center justify-between h-20">
+      <a href="#hero" aria-label="Método MCA — início" class="flex items-center gap-2 font-display text-xl tracking-[.08em] text-white shrink-0">
+        <span class="w-9 h-9 border border-brand-primary flex items-center justify-center text-sm">M</span>
+        MCA
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-9 text-sm font-medium text-ink-soft">
+        <a href="#metodo" class="hover:text-brand-glow transition-colors">Método</a>
+        <a href="#pilares" class="hover:text-brand-glow transition-colors">Pilares</a>
+        <a href="#resultados" class="hover:text-brand-glow transition-colors">Resultados</a>
+        <a href="#sobre" class="hover:text-brand-glow transition-colors">Sobre</a>
+        <a href="#contato" class="hover:text-brand-glow transition-colors">Contato</a>
+      </nav>
+
+      <a href="#contato" class="btn btn-primary hidden md:inline-flex">Falar com Especialista</a>
+
+      <button id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-11 h-11 flex items-center justify-center text-white border border-line rounded-lg">
+        <i data-lucide="menu" class="w-5 h-5" id="icon-menu-open"></i>
+        <i data-lucide="x" class="w-5 h-5 hidden" id="icon-menu-close"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-base border-t border-line">
+    <nav aria-label="Navegação mobile" class="container-mca flex flex-col py-6 gap-1 text-base">
+      <a href="#metodo" class="py-3 border-b border-line">Método</a>
+      <a href="#pilares" class="py-3 border-b border-line">Pilares</a>
+      <a href="#resultados" class="py-3 border-b border-line">Resultados</a>
+      <a href="#sobre" class="py-3 border-b border-line">Sobre</a>
+      <a href="#contato" class="py-3 border-b border-line">Contato</a>
+      <a href="#contato" class="btn btn-primary mt-5 w-full">Falar com Especialista</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero" class="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28">
+    <div class="absolute inset-0 -z-10" style="background:radial-gradient(ellipse 80% 60% at 70% 15%, var(--blue-strong) 0%, transparent 65%);"></div>
+
+    <div class="container-mca grid lg:grid-cols-[1.05fr_.95fr] gap-16 items-center">
+      <div class="reveal">
+        <span class="eyebrow mb-6">Estratégia Digital para Negócios Locais</span>
+
+        <h1 class="h1-hero font-display uppercase text-white mb-4">Método<br>MCA</h1>
+
+        <p class="font-display uppercase text-xl md:text-2xl text-white-soft mb-6 flex flex-wrap items-center gap-x-3" style="color:var(--white-soft);">
+          <span>Mercado</span><span class="text-brand-glow">•</span>
+          <span>Conversão</span><span class="text-brand-glow">•</span>
+          <span>Autoridade</span>
+        </p>
+
+        <p class="lead max-w-xl mb-8">O sistema que transforma clínicas, restaurantes, salões e prestadores de serviço em máquinas previsíveis de aquisição de clientes. Sem depender de indicação, de sorte ou de postar todo dia.</p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-6">
+          <a href="#contato" class="btn btn-primary">Aplicar o Método</a>
+          <a href="#resultados" class="btn btn-ghost">Ver Resultados <i data-lucide="arrow-down-right" class="w-4 h-4 icon-arrow"></i></a>
+        </div>
+
+        <p class="text-xs tracking-wide text-white-muted mb-8" style="color:var(--white-muted);">Diagnóstico inicial sem custo · Resposta em até 24h</p>
+
+        <span class="badge-live"><span class="dot-pulse"></span>Disponível para novos clientes</span>
+      </div>
+
+      <div class="reveal relative" style="--d:150ms;">
+        <div class="glow-blob -z-10 bg-brand-strong/50 w-[420px] h-[420px]" style="top:-8%; right:-5%;"></div>
+        <div class="glow-blob -z-10 bg-brand-glow/20 w-[280px] h-[280px]" style="bottom:-5%; left:8%;"></div>
+
+        <div class="relative" role="img" aria-label="Ilustração de um painel de resultados com funil de captação de clientes">
+          <div class="grid-overlay"></div>
+
+          <div id="panel-mock" class="relative rounded-2xl border border-line bg-panel/80 backdrop-blur-xl p-5 shadow-glow">
+            <span class="corner-tick" style="top:-1px;left:-1px;border-top:1px solid;border-left:1px solid;"></span>
+            <span class="corner-tick" style="top:-1px;right:-1px;border-top:1px solid;border-right:1px solid;"></span>
+            <span class="corner-tick" style="bottom:-1px;left:-1px;border-bottom:1px solid;border-left:1px solid;"></span>
+            <span class="corner-tick" style="bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid;"></span>
+
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <span class="flex gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-glow"></span>
+                  <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                </span>
+                <span class="text-[10px] tracking-label uppercase text-white-muted" style="color:var(--white-muted);">Painel MCA · Clínica Modelo</span>
+              </div>
+              <span class="badge-live !py-1 !px-2.5"><span class="dot-pulse"></span>Ao vivo</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-5">
+              <div class="bg-panel-alt border border-line rounded-lg p-3">
+                <p class="text-[10px] text-white-muted mb-1" style="color:var(--white-muted);">LEADS</p>
+                <p class="font-display text-xl text-white">312</p>
+                <p class="text-[11px] text-brand-glow">↑ 18%</p>
+              </div>
+              <div class="bg-panel-alt border border-line rounded-lg p-3">
+                <p class="text-[10px] text-white-muted mb-1" style="color:var(--white-muted);">CUSTO/LEAD</p>
+                <p class="font-display text-xl text-white">R$ 12,40</p>
+                <p class="text-[11px] text-brand-glow">↓ 23%</p>
+              </div>
+              <div class="bg-panel-alt border border-line rounded-lg p-3">
+                <p class="text-[10px] text-white-muted mb-1" style="color:var(--white-muted);">AGENDOU</p>
+                <p class="font-display text-xl text-white">41%</p>
+                <p class="text-[11px] text-brand-glow">↑ 9%</p>
+              </div>
+            </div>
+
+            <div class="space-y-2 mb-5">
+              <div class="funnel-bar" style="width:12%;" data-final-width="100%">
+                <span class="text-[11px] font-semibold text-white">Impressões</span>
+                <span class="text-[11px] font-semibold text-white">84.200</span>
+              </div>
+              <div class="funnel-bar mx-auto" style="width:12%;" data-final-width="74%">
+                <span class="text-[11px] font-semibold text-white">Cliques</span>
+                <span class="text-[11px] font-semibold text-white">6.180</span>
+              </div>
+              <div class="funnel-bar mx-auto" style="width:12%;" data-final-width="48%">
+                <span class="text-[11px] font-semibold text-white">Conversas</span>
+                <span class="text-[11px] font-semibold text-white">1.240</span>
+              </div>
+              <div class="funnel-bar mx-auto" style="width:12%;" data-final-width="29%">
+                <span class="text-[11px] font-semibold text-white">Clientes</span>
+                <span class="text-[11px] font-semibold text-white">312</span>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 320 80" preserveAspectRatio="none" class="w-full h-16" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--blue-glow)" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="var(--blue-glow)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="70" x2="320" y2="70" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+              <path d="M0,60 L30,55 L60,58 L90,44 L120,48 L150,36 L180,40 L210,26 L240,30 L270,16 L300,20 L320,10 L320,80 L0,80 Z" fill="url(#sparkFill)"/>
+              <polyline points="0,60 30,55 60,58 90,44 120,48 150,36 180,40 210,26 240,30 270,16 300,20 320,10" fill="none" stroke="var(--blue-glow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="320" cy="10" r="3.5" fill="var(--blue-glow)"/>
+            </svg>
+            <p class="text-[10px] tracking-label uppercase text-white-muted mt-1" style="color:var(--white-muted);">Receita atribuída · últimos 90 dias</p>
+          </div>
+
+          <div class="hidden sm:flex absolute -bottom-6 -left-4 items-center gap-3 bg-panel-alt border border-brand-primary/60 rounded-xl px-4 py-3 shadow-glow animate-floatSlow">
+            <i data-lucide="trending-up" class="w-5 h-5 text-brand-glow"></i>
+            <div>
+              <p class="font-display text-lg text-white leading-none">ROI 4,7x</p>
+              <p class="text-[10px] text-white-muted" style="color:var(--white-muted);">últimos 90 dias</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="numeros" class="section bg-panel border-y border-line reveal">
+    <div class="container-mca grid grid-cols-2 md:grid-cols-4">
+      <div class="text-center md:text-left px-4 py-6 md:border-r border-line">
+        <p class="font-display text-white leading-none" style="font-size:clamp(2.5rem,6vw,4rem);"><span class="text-brand-glow">+</span><span data-count="120">120</span></p>
+        <p class="text-[11px] tracking-label uppercase text-white-muted mt-2" style="color:var(--white-muted);">Negócios locais atendidos</p>
+      </div>
+      <div class="text-center md:text-left px-4 py-6 md:border-r border-line">
+        <p class="font-display text-white leading-none" style="font-size:clamp(2.5rem,6vw,4rem);"><span data-count="37">37</span><span class="text-brand-glow">%</span></p>
+        <p class="text-[11px] tracking-label uppercase text-white-muted mt-2" style="color:var(--white-muted);">Aumento médio em conversão</p>
+      </div>
+      <div class="text-center md:text-left px-4 py-6 md:border-r border-line">
+        <p class="font-display text-white leading-none" style="font-size:clamp(2.5rem,6vw,4rem);"><span data-count="14">14</span></p>
+        <p class="text-[11px] tracking-label uppercase text-white-muted mt-2" style="color:var(--white-muted);">Blocos do Método MCA</p>
+      </div>
+      <div class="text-center md:text-left px-4 py-6">
+        <p class="font-display text-white leading-none" style="font-size:clamp(2.5rem,6vw,4rem);"><span data-count="6">6</span></p>
+        <p class="text-[11px] tracking-label uppercase text-white-muted mt-2" style="color:var(--white-muted);">Anos de mercado</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section id="resultados" class="section">
+    <div class="container-mca">
+      <div class="max-w-2xl mb-14 reveal">
+        <span class="eyebrow mb-5">Resultados</span>
+        <h2 class="h2-section font-display uppercase text-white mb-4">Resultados reais em negócios reais</h2>
+        <p class="lead">Três recortes de aplicação do método. Números medidos durante a execução, não estimativas.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <article class="card p-6 flex flex-col reveal" style="--d:0ms;">
+          <span class="tag self-start mb-6">Tráfego</span>
+          <p class="text-sm text-white-muted mb-1" style="color:var(--white-muted);">Clínica Odontológica — Curitiba, PR</p>
+          <p class="font-display text-3xl text-white mb-4">+214% em agendamentos</p>
+          <p class="text-sm text-white-soft mb-6 flex-1">Campanhas segmentadas por bairro e um funil de agendamento no WhatsApp derrubaram o custo por paciente novo de R$ 180 para R$ 57 em 90 dias.</p>
+          <a href="#contato" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-glow">Ver detalhes <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="card p-6 flex flex-col reveal" style="--d:120ms;">
+          <span class="tag self-start mb-6">Funil</span>
+          <p class="text-sm text-white-muted mb-1" style="color:var(--white-muted);">Restaurante — Belo Horizonte, MG</p>
+          <p class="font-display text-3xl text-white mb-4">3,1x mais reservas</p>
+          <p class="text-sm text-white-soft mb-6 flex-1">Perfil no Google Meu Negócio reestruturado e reserva direta pelo perfil: o salão passou a lotar de terça a quinta, dias que antes eram fracos.</p>
+          <a href="#contato" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-glow">Ver detalhes <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+        </article>
+
+        <article class="card p-6 flex flex-col reveal" style="--d:240ms;">
+          <span class="tag self-start mb-6">Copy</span>
+          <p class="text-sm text-white-muted mb-1" style="color:var(--white-muted);">Salão e Barbearia — São Paulo, SP</p>
+          <p class="font-display text-3xl text-white mb-4">R$ 42 mil/mês recorrentes</p>
+          <p class="text-sm text-white-soft mb-6 flex-1">Oferta reposicionada e copy de retenção por WhatsApp elevaram a recompra mensal e reduziram a ociosidade da agenda em 61%.</p>
+          <a href="#contato" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-glow">Ver detalhes <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES -->
+  <section id="pilares" class="section bg-panel border-y border-line">
+    <div class="container-mca">
+      <div class="max-w-2xl mb-14 reveal">
+        <span class="eyebrow mb-5">Pilares</span>
+        <h2 class="h2-section font-display uppercase text-white mb-4">Os 6 pilares do método</h2>
+        <p class="lead">14 blocos de execução organizados em 6 pilares e 3 eixos: Mercado, Conversão e Autoridade.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-px bg-line rounded-2xl overflow-hidden border border-line">
+        <div class="bg-panel p-8 reveal" style="--d:0ms;">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 border border-brand-primary flex items-center justify-center rounded-lg"><i data-lucide="radar" class="w-5 h-5 text-brand-glow"></i></span>
+            <span class="text-[10px] font-bold tracking-widest text-brand-glow border border-brand-primary/40 rounded px-2 py-0.5">M</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Diagnóstico de Mercado</h3>
+          <p class="text-sm text-white-soft">Mapeamento de demanda, concorrência e raio de atuação para saber exatamente onde está o dinheiro do seu bairro.</p>
+        </div>
+
+        <div class="bg-panel p-8 reveal" style="--d:60ms;">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 border border-brand-primary flex items-center justify-center rounded-lg"><i data-lucide="gem" class="w-5 h-5 text-brand-glow"></i></span>
+            <span class="text-[10px] font-bold tracking-widest text-brand-glow border border-brand-primary/40 rounded px-2 py-0.5">M</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Oferta Irresistível</h3>
+          <p class="text-sm text-white-soft">Construção de uma oferta que o cliente entende em 5 segundos e que o concorrente não consegue copiar só baixando o preço.</p>
+        </div>
+
+        <div class="bg-panel p-8 reveal" style="--d:120ms;">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 border border-brand-primary flex items-center justify-center rounded-lg"><i data-lucide="list-filter" class="w-5 h-5 text-brand-glow"></i></span>
+            <span class="text-[10px] font-bold tracking-widest text-brand-glow border border-brand-primary/40 rounded px-2 py-0.5">C</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Funil Local</h3>
+          <p class="text-sm text-white-soft">O caminho mais curto entre o anúncio e a cadeira ocupada: WhatsApp, agendamento e follow-up sem nenhum furo.</p>
+        </div>
+
+        <div class="bg-panel p-8 reveal" style="--d:180ms;">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 border border-brand-primary flex items-center justify-center rounded-lg"><i data-lucide="map-pin" class="w-5 h-5 text-brand-glow"></i></span>
+            <span class="text-[10px] font-bold tracking-widest text-brand-glow border border-brand-primary/40 rounded px-2 py-0.5">A</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Presença e Reputação</h3>
+          <p class="text-sm text-white-soft">Google Meu Negócio, avaliações e prova social trabalhando 24h para você aparecer primeiro e parecer a escolha óbvia.</p>
+        </div>
+
+        <div class="bg-panel p-8 reveal" style="--d:240ms;">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 border border-brand-primary flex items-center justify-center rounded-lg"><i data-lucide="pen-tool" class="w-5 h-5 text-brand-glow"></i></span>
+            <span class="text-[10px] font-bold tracking-widest text-brand-glow border border-brand-primary/40 rounded px-2 py-0.5">A</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Copy e Conteúdo</h3>
+          <p class="text-sm text-white-soft">Mensagem que vende sem gritar: conteúdo que educa, aquece e faz o cliente chegar à sua porta já decidido.</p>
+        </div>
+
+        <div class="bg-panel p-8 reveal" style="--d:300ms;">
+          <div class="flex items-center justify-between mb-5">
+            <span class="w-12 h-12 border border-brand-primary flex items-center justify-center rounded-lg"><i data-lucide="target" class="w-5 h-5 text-brand-glow"></i></span>
+            <span class="text-[10px] font-bold tracking-widest text-brand-glow border border-brand-primary/40 rounded px-2 py-0.5">C</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Tráfego e Conversão</h3>
+          <p class="text-sm text-white-soft">Meta e Google Ads com verba controlada, medindo custo por lead e custo por cliente — não curtida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTAS + SOBRE -->
+  <section id="sobre" class="section">
+    <div class="container-mca grid lg:grid-cols-2 gap-6">
+      <div class="card p-8 reveal">
+        <span class="eyebrow mb-5">Ferramentas e Canais</span>
+        <h3 class="text-xl font-bold text-white mb-6">Onde o método opera</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="border border-line rounded-lg p-3.5">
+            <i data-lucide="megaphone" class="w-5 h-5 text-brand-glow mb-2"></i>
+            <p class="text-sm font-semibold text-white">Meta Ads</p>
+            <p class="text-[11px] text-white-muted" style="color:var(--white-muted);">Captação por raio e bairro</p>
+          </div>
+          <div class="border border-line rounded-lg p-3.5">
+            <i data-lucide="mouse-pointer-click" class="w-5 h-5 text-brand-glow mb-2"></i>
+            <p class="text-sm font-semibold text-white">Google Ads</p>
+            <p class="text-[11px] text-white-muted" style="color:var(--white-muted);">Intenção de compra ativa</p>
+          </div>
+          <div class="border border-line rounded-lg p-3.5">
+            <i data-lucide="map-pin" class="w-5 h-5 text-brand-glow mb-2"></i>
+            <p class="text-sm font-semibold text-white">Google Meu Negócio</p>
+            <p class="text-[11px] text-white-muted" style="color:var(--white-muted);">Ranqueamento no mapa</p>
+          </div>
+          <div class="border border-line rounded-lg p-3.5">
+            <i data-lucide="message-circle" class="w-5 h-5 text-brand-glow mb-2"></i>
+            <p class="text-sm font-semibold text-white">WhatsApp Business</p>
+            <p class="text-[11px] text-white-muted" style="color:var(--white-muted);">Atendimento e follow-up</p>
+          </div>
+          <div class="border border-line rounded-lg p-3.5">
+            <i data-lucide="workflow" class="w-5 h-5 text-brand-glow mb-2"></i>
+            <p class="text-sm font-semibold text-white">CRM e Automação</p>
+            <p class="text-[11px] text-white-muted" style="color:var(--white-muted);">Nenhum lead esquecido</p>
+          </div>
+          <div class="border border-line rounded-lg p-3.5">
+            <i data-lucide="camera" class="w-5 h-5 text-brand-glow mb-2"></i>
+            <p class="text-sm font-semibold text-white">Instagram</p>
+            <p class="text-[11px] text-white-muted" style="color:var(--white-muted);">Prova social e autoridade</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-8 reveal" style="--d:120ms;">
+        <span class="eyebrow mb-5">Sobre</span>
+        <h3 class="text-xl font-bold text-white mb-4">Sobre o Método MCA</h3>
+        <p class="text-sm text-white-soft mb-6">O MCA nasceu dentro de negócios locais reais, não em sala de aula. São 6 anos ajustando o que de fato funciona quando o cliente precisa sair do anúncio e entrar pela porta.</p>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-sm text-white-soft"><span class="w-1.5 h-1.5 mt-1.5 bg-brand-primary shrink-0"></span>+120 negócios locais atendidos desde 2019</li>
+          <li class="flex items-start gap-3 text-sm text-white-soft"><span class="w-1.5 h-1.5 mt-1.5 bg-brand-primary shrink-0"></span>Aplicado em 31 cidades e 9 estados</li>
+          <li class="flex items-start gap-3 text-sm text-white-soft"><span class="w-1.5 h-1.5 mt-1.5 bg-brand-primary shrink-0"></span>Especialização em tráfego local e funis de WhatsApp</li>
+          <li class="flex items-start gap-3 text-sm text-white-soft"><span class="w-1.5 h-1.5 mt-1.5 bg-brand-primary shrink-0"></span>Estratégia conduzida diretamente, sem terceirização</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="metodo" class="section bg-panel border-y border-line">
+    <div class="container-mca">
+      <div class="max-w-2xl mb-16 reveal">
+        <span class="eyebrow mb-5">Processo</span>
+        <h2 class="h2-section font-display uppercase text-white mb-4">O método em 5 etapas</h2>
+        <p class="lead">Um ciclo de 90 dias, do diagnóstico à escala.</p>
+      </div>
+
+      <!-- Desktop timeline -->
+      <div class="hidden md:block relative reveal">
+        <div class="absolute top-6 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,var(--blue-primary) 10%,var(--blue-primary) 90%,transparent);"></div>
+        <div class="grid grid-cols-5 gap-6">
+          <div class="text-center px-2">
+            <p class="step-num step-num-active text-4xl mb-4 bg-panel inline-block px-2">01</p>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Diagnóstico</h3>
+            <p class="text-[11px] text-brand-glow mb-3 uppercase tracking-wide">Semana 1</p>
+            <p class="text-xs text-white-soft">Auditoria completa de presença, oferta, concorrência e números atuais. Zero achismo.</p>
+          </div>
+          <div class="text-center px-2">
+            <p class="step-num text-4xl mb-4 bg-panel inline-block px-2">02</p>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Estratégia</h3>
+            <p class="text-[11px] text-brand-glow mb-3 uppercase tracking-wide">Semana 2</p>
+            <p class="text-xs text-white-soft">Definição de oferta, canais, verba e meta de custo por cliente para os próximos 90 dias.</p>
+          </div>
+          <div class="text-center px-2">
+            <p class="step-num text-4xl mb-4 bg-panel inline-block px-2">03</p>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Execução</h3>
+            <p class="text-[11px] text-brand-glow mb-3 uppercase tracking-wide">Semanas 3–6</p>
+            <p class="text-xs text-white-soft">Campanhas no ar, funil de WhatsApp montado e perfil local otimizado.</p>
+          </div>
+          <div class="text-center px-2">
+            <p class="step-num text-4xl mb-4 bg-panel inline-block px-2">04</p>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Otimização</h3>
+            <p class="text-[11px] text-brand-glow mb-3 uppercase tracking-wide">Semanas 7–10</p>
+            <p class="text-xs text-white-soft">Leitura semanal dos números: o que gera cliente ganha verba, o que não gera sai.</p>
+          </div>
+          <div class="text-center px-2">
+            <p class="step-num text-4xl mb-4 bg-panel inline-block px-2">05</p>
+            <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Escala</h3>
+            <p class="text-[11px] text-brand-glow mb-3 uppercase tracking-wide">Semana 11+</p>
+            <p class="text-xs text-white-soft">Aumento de investimento com previsibilidade e expansão para novos bairros e serviços.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile vertical list -->
+      <div class="md:hidden relative pl-10 reveal">
+        <div class="absolute left-3 top-2 bottom-2 w-px" style="background:linear-gradient(180deg,var(--blue-primary),transparent);"></div>
+
+        <div class="relative mb-9">
+          <span class="absolute -left-10 top-0 w-6 h-6 rounded-full bg-brand-glow flex items-center justify-center text-[10px] font-bold text-base"></span>
+          <p class="step-num step-num-active text-2xl mb-1">01</p>
+          <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Diagnóstico <span class="text-brand-glow text-[11px] normal-case ml-1">· Semana 1</span></h3>
+          <p class="text-xs text-white-soft">Auditoria completa de presença, oferta, concorrência e números atuais. Zero achismo.</p>
+        </div>
+        <div class="relative mb-9">
+          <span class="absolute -left-10 top-1 w-3 h-3 rounded-full border-2 border-brand-primary bg-panel"></span>
+          <p class="step-num text-2xl mb-1">02</p>
+          <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Estratégia <span class="text-brand-glow text-[11px] normal-case ml-1">· Semana 2</span></h3>
+          <p class="text-xs text-white-soft">Definição de oferta, canais, verba e meta de custo por cliente para os próximos 90 dias.</p>
+        </div>
+        <div class="relative mb-9">
+          <span class="absolute -left-10 top-1 w-3 h-3 rounded-full border-2 border-brand-primary bg-panel"></span>
+          <p class="step-num text-2xl mb-1">03</p>
+          <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Execução <span class="text-brand-glow text-[11px] normal-case ml-1">· Semanas 3–6</span></h3>
+          <p class="text-xs text-white-soft">Campanhas no ar, funil de WhatsApp montado e perfil local otimizado.</p>
+        </div>
+        <div class="relative mb-9">
+          <span class="absolute -left-10 top-1 w-3 h-3 rounded-full border-2 border-brand-primary bg-panel"></span>
+          <p class="step-num text-2xl mb-1">04</p>
+          <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Otimização <span class="text-brand-glow text-[11px] normal-case ml-1">· Semanas 7–10</span></h3>
+          <p class="text-xs text-white-soft">Leitura semanal dos números: o que gera cliente ganha verba, o que não gera sai.</p>
+        </div>
+        <div class="relative">
+          <span class="absolute -left-10 top-1 w-3 h-3 rounded-full border-2 border-brand-primary bg-panel"></span>
+          <p class="step-num text-2xl mb-1">05</p>
+          <h3 class="text-sm font-bold uppercase tracking-wide text-white mb-1">Escala <span class="text-brand-glow text-[11px] normal-case ml-1">· Semana 11+</span></h3>
+          <p class="text-xs text-white-soft">Aumento de investimento com previsibilidade e expansão para novos bairros e serviços.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contato" class="section">
+    <div class="container-mca">
+      <div class="relative overflow-hidden rounded-3xl p-8 md:p-16 reveal" style="background:linear-gradient(135deg,var(--blue-strong) 0%,var(--blue-primary) 100%);">
+        <div class="grid-overlay" style="opacity:.5;"></div>
+        <div class="glow-blob bg-white/10 w-[380px] h-[380px]" style="top:-15%; right:-8%;"></div>
+
+        <div class="relative grid lg:grid-cols-[1.2fr_1fr] gap-12 items-start">
+          <div>
+            <h2 class="font-display uppercase text-white mb-5" style="font-size:clamp(2.25rem,5.5vw,3.5rem); line-height:1;">Vamos estruturar seu crescimento</h2>
+            <p class="text-white/85 text-base md:text-lg mb-8 max-w-lg">Trinta minutos são suficientes para eu te mostrar onde seu negócio está perdendo cliente hoje — e o que dá para corrigir logo na primeira semana.</p>
+            <a href="#" class="btn btn-primary">Agendar Diagnóstico Gratuito</a>
+          </div>
+
+          <div class="space-y-5">
+            <a href="mailto:contato@metodomca.com.br" class="flex items-center gap-4 group">
+              <span class="w-11 h-11 border border-white/25 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-5 h-5 text-white"></i></span>
+              <span>
+                <span class="block text-[10px] tracking-label uppercase text-white/60">E-mail</span>
+                <span class="block text-sm font-semibold text-white group-hover:underline">contato@metodomca.com.br</span>
+              </span>
+            </a>
+            <a href="https://wa.me/5511984327100" target="_blank" rel="noopener" class="flex items-center gap-4 group">
+              <span class="w-11 h-11 border border-white/25 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-5 h-5 text-white"></i></span>
+              <span>
+                <span class="block text-[10px] tracking-label uppercase text-white/60">WhatsApp</span>
+                <span class="block text-sm font-semibold text-white group-hover:underline">(11) 98432-7100</span>
+              </span>
+            </a>
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 border border-white/25 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-white"></i></span>
+              <span>
+                <span class="block text-[10px] tracking-label uppercase text-white/60">Localização</span>
+                <span class="block text-sm font-semibold text-white">São Paulo, SP · Atendimento em todo o Brasil</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+              <a href="#" aria-label="Instagram" class="w-9 h-9 border border-white/25 rounded-lg flex items-center justify-center"><i data-lucide="instagram" class="w-4 h-4 text-white"></i></a>
+              <a href="#" aria-label="LinkedIn" class="w-9 h-9 border border-white/25 rounded-lg flex items-center justify-center"><i data-lucide="linkedin" class="w-4 h-4 text-white"></i></a>
+              <a href="#" aria-label="YouTube" class="w-9 h-9 border border-white/25 rounded-lg flex items-center justify-center"><i data-lucide="youtube" class="w-4 h-4 text-white"></i></a>
+              <a href="https://wa.me/5511984327100" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 border border-white/25 rounded-lg flex items-center justify-center"><i data-lucide="phone" class="w-4 h-4 text-white"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-line">
+  <div class="container-mca py-10">
+    <div class="divider mb-8"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2 font-display text-sm tracking-[.08em] text-white">
+        <span class="w-7 h-7 border border-brand-primary flex items-center justify-center text-xs">M</span>
+        <span class="text-white-muted font-sans font-normal normal-case" style="color:var(--white-muted);">© <span id="ano">2026</span> Método MCA. Todos os direitos reservados.</span>
+      </div>
+
+      <nav aria-label="Links legais" class="flex items-center gap-6 text-xs text-white-muted" style="color:var(--white-muted);">
+        <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+        <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+        <a href="#" class="hover:text-white transition-colors">Cookies</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#" aria-label="Instagram" class="w-8 h-8 border border-line rounded-lg flex items-center justify-center hover:border-brand-primary transition-colors"><i data-lucide="instagram" class="w-4 h-4 text-white-soft"></i></a>
+        <a href="#" aria-label="LinkedIn" class="w-8 h-8 border border-line rounded-lg flex items-center justify-center hover:border-brand-primary transition-colors"><i data-lucide="linkedin" class="w-4 h-4 text-white-soft"></i></a>
+        <a href="#" aria-label="YouTube" class="w-8 h-8 border border-line rounded-lg flex items-center justify-center hover:border-brand-primary transition-colors"><i data-lucide="youtube" class="w-4 h-4 text-white-soft"></i></a>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-white-muted mt-8" style="color:var(--white-muted);">Os resultados citados referem-se a clientes específicos e não constituem garantia de desempenho.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.544.0/dist/umd/lucide.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  function initHeader(){
+    var header = document.getElementById('topbar');
+    if(!header) return;
+    var ticking = false;
+    function update(){
+      if(window.scrollY > 24){ header.classList.add('is-scrolled'); }
+      else{ header.classList.remove('is-scrolled'); }
+      ticking = false;
+    }
+    update();
+    window.addEventListener('scroll', function(){
+      if(!ticking){ window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+  }
+
+  function initMobileMenu(){
+    var btn = document.getElementById('menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    var iconOpen = document.getElementById('icon-menu-open');
+    var iconClose = document.getElementById('icon-menu-close');
+    if(!btn || !menu) return;
+
+    function close(){
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded','false');
+      if(iconOpen) iconOpen.classList.remove('hidden');
+      if(iconClose) iconClose.classList.add('hidden');
+      document.body.classList.remove('no-scroll');
+    }
+    function open(){
+      menu.classList.remove('hidden');
+      btn.setAttribute('aria-expanded','true');
+      if(iconOpen) iconOpen.classList.add('hidden');
+      if(iconClose) iconClose.classList.remove('hidden');
+      document.body.classList.add('no-scroll');
+      var firstLink = menu.querySelector('a');
+      if(firstLink) firstLink.focus();
+    }
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      if(expanded){ close(); btn.focus(); } else { open(); }
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true'){ close(); btn.focus(); }
+    });
+    var mq = window.matchMedia('(min-width: 768px)');
+    var mqHandler = function(e){ if(e.matches) close(); };
+    if(mq.addEventListener) mq.addEventListener('change', mqHandler);
+    else if(mq.addListener) mq.addListener(mqHandler);
+  }
+
+  function initReveal(){
+    var items = document.querySelectorAll('.reveal');
+    if(!items.length) return;
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function(el){ observer.observe(el); });
+  }
+
+  function initFunnel(){
+    var hero = document.getElementById('hero');
+    var bars = document.querySelectorAll('.funnel-bar');
+    if(!hero || !bars.length || !('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          bars.forEach(function(bar, i){
+            setTimeout(function(){
+              bar.style.width = bar.getAttribute('data-final-width');
+            }, i * 150);
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(hero);
+  }
+
+  function initCounters(){
+    var counters = document.querySelectorAll('[data-count]');
+    if(!counters.length) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animate(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      if(reduceMotion || !('IntersectionObserver' in window)){
+        el.textContent = target.toLocaleString('pt-BR');
+        return;
+      }
+      var duration = 1600;
+      var start = null;
+      function step(ts){
+        if(start === null) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 4);
+        var value = target * eased;
+        el.textContent = Math.round(value).toLocaleString('pt-BR');
+        if(progress < 1){ window.requestAnimationFrame(step); }
+        else { el.textContent = target.toLocaleString('pt-BR'); }
+      }
+      el.textContent = '0';
+      window.requestAnimationFrame(step);
+    }
+
+    if(!('IntersectionObserver' in window)){
+      counters.forEach(animate);
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animate(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function(el){ observer.observe(el); });
+  }
+
+  function initFooterYear(){
+    var el = document.getElementById('ano');
+    if(el) el.textContent = new Date().getFullYear();
+  }
+
+  initHeader();
+  initMobileMenu();
+  initReveal();
+  initFunnel();
+  initCounters();
+  initFooterYear();
+
+  if(window.lucide){ window.lucide.createIcons(); }
+})();
+</script>
+
+</body>
+</html>
